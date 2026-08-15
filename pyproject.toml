@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolr"
+version = "0.1.0"
+description = "A model-agnostic MCP tool intelligence and retrieval library that uses RAG, hybrid search, metadata filtering, and reranking to expose only relevant tools to an LLM."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ToolR Contributors"}
+]
+keywords = ["mcp", "tools", "llm", "rag", "ai", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+pgvector = [
+    "asyncpg>=0.29",
+    "pgvector>=0.3",
+]
+sentence-transformers = [
+    "sentence-transformers>=2.2",
+]
+gemini = [
+    "google-generativeai>=0.8",
+]
+anthropic = [
+    "anthropic>=0.34",
+]
+all = [
+    "toolr[pgvector,sentence-transformers,gemini,anthropic]",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+
+[project.urls]
+Homepage = "https://github.com/toolr/toolr"
+Documentation = "https://github.com/toolr/toolr#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
