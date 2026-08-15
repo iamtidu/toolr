@@ -1,0 +1,37 @@
+Metadata-Version: 2.4
+Name: mcplens-ai
+Version: 0.1.0
+Summary: A model-agnostic MCP tool intelligence and retrieval library that uses RAG, hybrid search, metadata filtering, and reranking to expose only relevant tools to an LLM.
+Author: MCPLens Contributors
+License: MIT
+Project-URL: Homepage, https://github.com/mcplens/mcplens
+Project-URL: Documentation, https://github.com/mcplens/mcplens#readme
+Keywords: mcp,mcplens,tools,llm,rag,ai,agents
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.0
+Requires-Dist: numpy>=1.24
+Provides-Extra: pgvector
+Requires-Dist: asyncpg>=0.29; extra == "pgvector"
+Requires-Dist: pgvector>=0.3; extra == "pgvector"
+Provides-Extra: sentence-transformers
+Requires-Dist: sentence-transformers>=2.2; extra == "sentence-transformers"
+Provides-Extra: gemini
+Requires-Dist: google-generativeai>=0.8; extra == "gemini"
+Provides-Extra: anthropic
+Requires-Dist: anthropic>=0.34; extra == "anthropic"
+Provides-Extra: all
+Requires-Dist: mcplens[anthropic,gemini,pgvector,sentence-transformers]; extra == "all"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21; extra == "dev"
+Requires-Dist: build; extra == "dev"
+Requires-Dist: twine; extra == "dev"

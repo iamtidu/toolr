@@ -3,16 +3,16 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "toolr"
+name = "mcplens-ai"
 version = "0.1.0"
 description = "A model-agnostic MCP tool intelligence and retrieval library that uses RAG, hybrid search, metadata filtering, and reranking to expose only relevant tools to an LLM."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-    {name = "ToolR Contributors"}
+    {name = "MCPLens Contributors"}
 ]
-keywords = ["mcp", "tools", "llm", "rag", "ai", "agents"]
+keywords = ["mcp", "mcplens", "tools", "llm", "rag", "ai", "agents"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -44,16 +44,18 @@ anthropic = [
     "anthropic>=0.34",
 ]
 all = [
-    "toolr[pgvector,sentence-transformers,gemini,anthropic]",
+    "mcplens[pgvector,sentence-transformers,gemini,anthropic]",
 ]
 dev = [
     "pytest>=7.0",
     "pytest-asyncio>=0.21",
+    "build",
+    "twine",
 ]
 
 [project.urls]
-Homepage = "https://github.com/toolr/toolr"
-Documentation = "https://github.com/toolr/toolr#readme"
+Homepage = "https://github.com/mcplens/mcplens"
+Documentation = "https://github.com/mcplens/mcplens#readme"
 
 [tool.setuptools.packages.find]
 where = ["src"]
